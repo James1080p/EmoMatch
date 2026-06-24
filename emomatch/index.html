@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EmoMatch — cabine de expressões</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ============ TELA INICIAL ============ -->
+    <section id="screen-home" class="screen active">
+      <div class="home-card">
+        <p class="eyebrow">cabine de expressões</p>
+        <h1>EmoMatch</h1>
+        <p class="subtitle">Imite o emoji na tela antes que o tempo acabe!</p>
+
+        <ul class="rules">
+          <li>10 níveis, 1 emoji diferente por vez</li>
+          <li>Faça a mesma expressão facial na câmera</li>
+          <li>Você tem 60 segundos para completar tudo</li>
+        </ul>
+
+        <div class="actions">
+          <button id="btn-play" class="btn btn-primary">Jogar</button>
+          <button id="btn-exit" class="btn btn-ghost">Sair</button>
+        </div>
+
+        <p id="loading-note" class="note"></p>
+      </div>
+    </section>
+
+    <!-- ============ TELA DO JOGO ============ -->
+    <section id="screen-game" class="screen">
+      <div class="hud">
+        <div class="hud-item">
+          <span class="hud-label">nível</span>
+          <span class="hud-value"><span id="hud-level">01</span><span class="hud-total">/10</span></span>
+        </div>
+        <div class="hud-item timer">
+          <span class="hud-label">tempo</span>
+          <span id="hud-timer" class="hud-value">60</span>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div id="target-badge" class="target-badge">
+          <span id="target-emoji">😀</span>
+        </div>
+
+        <div class="mirror-wrap">
+          <div class="mirror">
+            <video id="video" autoplay muted playsinline></video>
+            <div class="mirror-overlay">
+              <span class="rec-dot" aria-hidden="true"></span>
+              <span>detectando</span>
+            </div>
+          </div>
+          <div class="detect-readout">
+            <span id="detect-label">neutro</span>
+            <div class="detect-bar">
+              <div id="detect-fill" class="detect-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="flash-correct" class="flash-correct"></div>
+      </div>
+
+      <p class="hint">Faça a mesma expressão do emoji acima!</p>
+    </section>
+
+    <!-- ============ TELA DE DERROTA ============ -->
+    <section id="screen-lose" class="screen">
+      <h2>Uma pessoa de poucas expressões!</h2>
+      <p>Você chegou ao nível <span id="lose-level">0</span> de 10.</p>
+      <p class="key-hint">tecla <kbd>espaço</kbd> para voltar para a tela inicial</p>
+    </section>
+
+    <!-- ============ TELA DE VITÓRIA ============ -->
+    <section id="screen-win" class="screen">
+      <canvas id="fireworks"></canvas>
+      <div class="win-content">
+        <h2>Parabéns!</h2>
+        <p>Você completou os 10 níveis dentro do tempo!</p>
+        <p class="key-hint">tecla <kbd>espaço</kbd> para voltar para a tela inicial</p>
+      </div>
+    </section>
+
+    <!-- aviso para o botão "Sair", caso o navegador não permita fechar a aba -->
+    <div id="exit-overlay">
+      <p>Pode fechar esta aba agora. Até a próxima! 👋</p>
+    </div>
+
+    <!-- região para leitores de tela -->
+    <div id="live-region" aria-live="polite" class="sr-only"></div>
+  </div>
+
+  <style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
